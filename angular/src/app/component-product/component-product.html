@@ -1,0 +1,48 @@
+<div class="page-container">
+  <form [formGroup]="productForm" (ngSubmit)="onSave()" class="product-form">
+    <div class="field-box" [class.invalid]="isInvalid('name')">
+      <label class="field-label">Product Name*</label>
+      <input type="text" formControlName="name" class="field-input" />
+    </div>
+
+    <div class="field-box" [class.invalid]="isInvalid('price')">
+      <label class="field-label">Product Price*</label>
+      <input type="number" formControlName="price" class="field-input" />
+    </div>
+
+    <div class="field-box" [class.invalid]="isInvalid('quantity')">
+      <label class="field-label">Product Quantity*</label>
+      <input type="number" formControlName="quantity" class="field-input" />
+    </div>
+
+    <div class="field-box" [class.invalid]="isInvalid('category')">
+      <label class="field-label">Product Category*</label>
+      <input type="text" formControlName="category" class="field-input" />
+    </div>
+
+    <button type="submit" class="save-btn">Save</button>
+  </form>
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Name.</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Category</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of products; track $index) {
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.price }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.description }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
